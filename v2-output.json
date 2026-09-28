@@ -1,0 +1,106 @@
+{
+  "header": {
+    "agent_id": "0xAGENT_V2_TEST",
+    "parent_hash": "0xROOT",
+    "odù_signature": "256-bit-signature",
+    "temporal_state": {
+      "day": 3,
+      "resonance_signature": "Harmonious Mind",
+      "hermetic_weight": 0.87
+    },
+    "synapse_budget": 5000,
+    "receipt_target": "0xRECEIPT_WALLET"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "goal",
+      "data": "Run v2.0 Test Graph",
+      "orisha": "Obatala",
+      "hermetic": "Mentalism"
+    },
+    {
+      "id": "check_auth",
+      "kind": "guard",
+      "data": {
+        "condition": true,
+        "consequence": "allow"
+      },
+      "orisha": "Ogun"
+    },
+    {
+      "id": "spawn_helper",
+      "kind": "agent",
+      "data": {
+        "role": "helper",
+        "goal": "process data",
+        "instructions": "help with the task"
+      },
+      "orisha": "Osun"
+    },
+    {
+      "id": "run_query",
+      "kind": "query",
+      "data": "SELECT * FROM knowledge",
+      "larql": true,
+      "orisha": "Orunmila"
+    },
+    {
+      "id": "final_merge",
+      "kind": "merge",
+      "data": {
+        "strategy": "synthesize"
+      },
+      "orisha": "Yemoja"
+    }
+  ],
+  "links": [
+    {
+      "from": "start",
+      "to": "check_auth",
+      "type": "sync"
+    },
+    {
+      "from": "check_auth",
+      "to": "spawn_helper",
+      "type": "sync"
+    },
+    {
+      "from": "check_auth",
+      "to": "run_query",
+      "type": "sync"
+    },
+    {
+      "from": "spawn_helper",
+      "to": "final_merge",
+      "type": "depend"
+    },
+    {
+      "from": "run_query",
+      "to": "final_merge",
+      "type": "depend"
+    }
+  ],
+  "entry": "start",
+  "result": {
+    "type": "goal",
+    "id": "start",
+    "data": "Run v2.0 Test Graph",
+    "orisha": "Obatala",
+    "hermetic": "Mentalism"
+  },
+  "meta": {
+    "context": {
+      "startTime": 1780067545679,
+      "currentPhase": "pause",
+      "agentId": "0xAGENT_V2_TEST",
+      "synapseBudget": 5000,
+      "synapseUsed": 50,
+      "temporalState": {
+        "day": 3,
+        "resonance_signature": "Harmonious Mind",
+        "hermetic_weight": 0.87
+      }
+    }
+  }
+}
